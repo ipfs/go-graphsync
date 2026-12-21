@@ -44,6 +44,12 @@ func TestValidateMaxRecusionDepth(t *testing.T) {
 		failNone := ssb.ExploreIndex(0, failNoneBase).Node()
 		verifyOutcomes(t, success, fail, failNone)
 	})
+	t.Run("ExploreInterpretAs", func(t *testing.T) {
+		success := ssb.ExploreInterpretAs("unixfs", successBase).Node()
+		fail := ssb.ExploreInterpretAs("unixfs", failBase).Node()
+		failNone := ssb.ExploreInterpretAs("unixfs", failNoneBase).Node()
+		verifyOutcomes(t, success, fail, failNone)
+	})
 	t.Run("ExploreRange", func(t *testing.T) {
 		success := ssb.ExploreRange(0, 10, successBase).Node()
 		fail := ssb.ExploreRange(0, 10, failBase).Node()
